@@ -3,7 +3,8 @@
 #define MAX 50
 #define SUBJECTS 5
 
-struct Student {
+struct Student 
+{
     int regno;
     char name[50];
     int marks[SUBJECTS];
@@ -15,10 +16,12 @@ struct Student {
 struct Student students[MAX];
 int count = 0;
 
-void calculateResult(int i) {
+void calculateResult(int i) 
+{
     int j;
     students[i].total = 0;
-    for (j = 0; j < SUBJECTS; j++) {
+    for (j = 0; j < SUBJECTS; j++) 
+    {
         students[i].total += students[i].marks[j];
     }
 
@@ -38,9 +41,11 @@ void calculateResult(int i) {
         students[i].grade = 'F';
 }
 
-void addStudent() {
+void addStudent()
+{
     int i;
-    if (count >= MAX) {
+    if (count >= MAX) 
+    {
         printf("\nMaximum student limit reached.\n");
         return;
     }
@@ -52,7 +57,8 @@ void addStudent() {
     scanf(" %49[^\n]", students[count].name);
 
     printf("Enter marks for 5 subjects:\n");
-    for (i = 0; i < SUBJECTS; i++) {
+    for (i = 0; i < SUBJECTS; i++) 
+    {
         printf("Subject %d: ", i + 1);
         scanf("%d", &students[count].marks[i]);
     }
@@ -62,9 +68,11 @@ void addStudent() {
     printf("\nStudent record added successfully.\n");
 }
 
-void displayStudents() {
+void displayStudents() 
+{
     int i;
-    if (count == 0) {
+    if (count == 0)
+    {
         printf("\nNo records available.\n");
         return;
     }
@@ -72,7 +80,8 @@ void displayStudents() {
     printf("\n------------------------------------------------------------\n");
     printf("Reg.No\tName\t\tTotal\tAverage\tGrade\n");
     printf("------------------------------------------------------------\n");
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) 
+    {
         printf("%d\t%-15s\t%d\t%.2f\t%c\n",
                students[i].regno,
                students[i].name,
@@ -82,13 +91,16 @@ void displayStudents() {
     }
 }
 
-void searchStudent() {
+void searchStudent() 
+{
     int regno, i, found = 0;
     printf("\nEnter Register Number: ");
     scanf("%d", &regno);
 
-    for (i = 0; i < count; i++) {
-        if (students[i].regno == regno) {
+    for (i = 0; i < count; i++) 
+    {
+        if (students[i].regno == regno) 
+        {
             printf("\nStudent Found\n");
             printf("Register Number : %d\n", students[i].regno);
             printf("Name            : %s\n", students[i].name);
@@ -100,20 +112,25 @@ void searchStudent() {
         }
     }
 
-    if (!found) {
+    if (!found) 
+    {
         printf("\nStudent not found.\n");
     }
 }
 
-void displayTopper() {
+void displayTopper()
+{
     int i, topper = 0;
-    if (count == 0) {
+    if (count == 0)
+    {
         printf("\nNo records available.\n");
         return;
     }
 
-    for (i = 1; i < count; i++) {
-        if (students[i].total > students[topper].total) {
+    for (i = 1; i < count; i++) 
+    {
+        if (students[i].total > students[topper].total)
+        {
             topper = i;
         }
     }
@@ -126,9 +143,11 @@ void displayTopper() {
     printf("Grade           : %c\n", students[topper].grade);
 }
 
-int main() {
+int main() 
+{
     int choice;
-    do {
+    do 
+    {
         printf("\n===== STUDENT RESULT MANAGEMENT =====\n");
         printf("1. Add Student\n");
         printf("2. Display Students\n");
@@ -138,7 +157,8 @@ int main() {
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
 
-        switch (choice) {
+        switch (choice) 
+        {
             case 1:
                 addStudent();
                 break;
