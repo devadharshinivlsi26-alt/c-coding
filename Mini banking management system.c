@@ -2,7 +2,8 @@
 
 #define MAX 50
 
-struct Account {
+struct Account 
+{
     int accountNumber;
     char name[50];
     char phone[15];
@@ -13,19 +14,24 @@ struct Account accounts[MAX];
 int count = 0;
 int nextAccountNumber = 1001;
 
-int findAccount(int accountNumber) {
+int findAccount(int accountNumber) 
+{
     int i;
-    for (i = 0; i < count; i++) {
-        if (accounts[i].accountNumber == accountNumber) {
+    for (i = 0; i < count; i++)
+        {
+        if (accounts[i].accountNumber == accountNumber)
+        {
             return i;
         }
     }
     return -1;
 }
 
-void createAccount() {
+void createAccount()
+{
     float amount;
-    if (count >= MAX) {
+    if (count >= MAX) 
+    {
         printf("\nMaximum account limit reached.\n");
         return;
     }
@@ -39,7 +45,8 @@ void createAccount() {
     printf("Enter Initial Deposit: ");
     scanf("%f", &amount);
 
-    if (amount < 0) {
+    if (amount < 0) 
+    {
         printf("\nInvalid amount.\n");
         return;
     }
@@ -52,7 +59,8 @@ void createAccount() {
     count++;
 }
 
-void deposit() {
+void deposit()
+{
     int accountNumber, index;
     float amount;
 
@@ -60,7 +68,8 @@ void deposit() {
     scanf("%d", &accountNumber);
 
     index = findAccount(accountNumber);
-    if (index == -1) {
+    if (index == -1)
+    {
         printf("\nAccount not found.\n");
         return;
     }
@@ -68,7 +77,8 @@ void deposit() {
     printf("Enter Deposit Amount: ");
     scanf("%f", &amount);
 
-    if (amount <= 0) {
+    if (amount <= 0)
+    {
         printf("\nInvalid amount.\n");
         return;
     }
@@ -78,7 +88,8 @@ void deposit() {
     printf("Current Balance: Rs. %.2f\n", accounts[index].balance);
 }
 
-void withdraw() {
+void withdraw()
+{
     int accountNumber, index;
     float amount;
 
@@ -86,7 +97,8 @@ void withdraw() {
     scanf("%d", &accountNumber);
 
     index = findAccount(accountNumber);
-    if (index == -1) {
+    if (index == -1)
+    {
         printf("\nAccount not found.\n");
         return;
     }
@@ -94,12 +106,14 @@ void withdraw() {
     printf("Enter Withdrawal Amount: ");
     scanf("%f", &amount);
 
-    if (amount <= 0) {
+    if (amount <= 0) 
+    {
         printf("\nInvalid amount.\n");
         return;
     }
 
-    if (amount > accounts[index].balance) {
+    if (amount > accounts[index].balance)
+    {
         printf("\nInsufficient balance.\n");
         return;
     }
@@ -109,14 +123,16 @@ void withdraw() {
     printf("Current Balance: Rs. %.2f\n", accounts[index].balance);
 }
 
-void checkBalance() {
+void checkBalance() 
+{
     int accountNumber, index;
 
     printf("\nEnter Account Number: ");
     scanf("%d", &accountNumber);
 
     index = findAccount(accountNumber);
-    if (index == -1) {
+    if (index == -1) 
+    {
         printf("\nAccount not found.\n");
         return;
     }
@@ -126,14 +142,16 @@ void checkBalance() {
     printf("Balance        : Rs. %.2f\n", accounts[index].balance);
 }
 
-void displayAccount() {
+void displayAccount() 
+{
     int accountNumber, index;
 
     printf("\nEnter Account Number: ");
     scanf("%d", &accountNumber);
 
     index = findAccount(accountNumber);
-    if (index == -1) {
+    if (index == -1)
+    {
         printf("\nAccount not found.\n");
         return;
     }
@@ -146,7 +164,8 @@ void displayAccount() {
     printf("=====================================\n");
 }
 
-int main() {
+int main()
+{
     int choice;
     do {
         printf("\n===== MINI BANKING MANAGEMENT SYSTEM =====\n");
@@ -159,7 +178,8 @@ int main() {
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
 
-        switch (choice) {
+        switch (choice)
+        {
             case 1:
                 createAccount();
                 break;
@@ -181,7 +201,8 @@ int main() {
             default:
                 printf("\nInvalid choice.\n");
         }
-    } while (choice != 6);
+    }
+        while (choice != 6);
 
     return 0;
 }
